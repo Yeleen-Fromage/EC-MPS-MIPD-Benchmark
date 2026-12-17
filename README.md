@@ -73,8 +73,9 @@ the scripts can be re-run (switches `RUN_DEV_*` and `RUN_MISSING_DEV`).
 
 ### Package versions
 
-The package versions used for the article are recorded in `renv.lock` (restore them with
-`renv::restore()`) and in `docs/sessionInfo.txt`.
+The package versions used for the article are recorded in `renv.lock` and in `docs/sessionInfo.txt`.
+Restore them with `renv::restore(exclude = "lixoftConnectors")`: `lixoftConnectors` is installed with
+Monolix (needed only to re-estimate the population model) and is not available from CRAN.
 
 ## 2. Output safety
 
