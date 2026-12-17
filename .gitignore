@@ -1,0 +1,12 @@
+# Local configuration (contains local paths)
+config/config.R
+# Outputs and data: never commit patient data or results derived from them
+outputs/
+outputs_synthetic/
+tests/synthetic_data/
+data/
+*.rds
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/

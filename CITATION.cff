@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Benchmarking four model-informed precision dosing approaches for enteric-coated mycophenolate sodium - analysis code"
+authors:
+  - family-names: Fromage
+    given-names: Yeleen
+    affiliation: "CHU de Limoges"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-16
+preferred-citation:
+  type: article
+  title: "Machine learning or classical pharmacometrics for precision dosing? The case of enteric-coated mycophenolate sodium"
+  authors:
+    - family-names: Fromage
+      given-names: Yeleen
+  journal: "Clinical Pharmacology & Therapeutics"
+  status: submitted

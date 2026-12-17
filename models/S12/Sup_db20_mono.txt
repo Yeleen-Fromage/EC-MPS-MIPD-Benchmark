@@ -1,0 +1,50 @@
+[LONGITUDINAL]
+input={CL_F,beta,d_alpha,u_fa,u_f1,u_t1,sh2,db2}
+EQUATION:
+if (t > tDose)
+   dt = t - tDose
+else
+   dt = 0
+end
+tau = 12
+db1 = 20.0000
+alpha = beta + d_alpha
+f_alpha = u_fa / (1 + u_fa)
+f1 = u_f1 / (1 + u_f1)
+t_pic1 = 0.25 + 7.25 * (u_t1 / (1 + u_t1))
+rt1 = alpha + db1
+sh1 = rt1 * t_pic1
+rt2 = alpha + db2
+db1_b = d_alpha + db1
+db2_b = d_alpha + db2
+coef1 = (f_alpha * alpha) / CL_F
+coef2 = ((1 - f_alpha) * beta) / CL_F
+lg1_a = sh1 * log(rt1 / db1)
+lg1_b = sh1 * log(rt1 / db1_b)
+lg2_a = sh2 * log(rt2 / db2)
+lg2_b = sh2 * log(rt2 / db2_b)
+if (dt > 0)
+   p1a_0 = gamcdf(db1 * dt, sh1)   * exp(min(lg1_a - alpha * dt, 500))
+   p1b_0 = gamcdf(db1_b * dt, sh1) * exp(min(lg1_b - beta * dt,  500))
+   p2a_0 = gamcdf(db2 * dt, sh2)   * exp(min(lg2_a - alpha * dt, 500))
+   p2b_0 = gamcdf(db2_b * dt, sh2) * exp(min(lg2_b - beta * dt,  500))
+   c_cur = amtDose * (f1 * (coef1 * p1a_0 + coef2 * p1b_0) + (1 - f1) * (coef1 * p2a_0 + coef2 * p2b_0))
+else
+   c_cur = 0
+end
+s1 = dt + tau
+s2 = dt + 2 * tau
+den_a = max(1 - exp(-alpha * tau), 1e-6)
+den_b = max(1 - exp(-beta * tau),  1e-6)
+p1a_1 = gamcdf(db1 * s1, sh1)   * exp(min(lg1_a - alpha * s1, 500))
+p1b_1 = gamcdf(db1_b * s1, sh1) * exp(min(lg1_b - beta * s1,  500))
+p2a_1 = gamcdf(db2 * s1, sh2)   * exp(min(lg2_a - alpha * s1, 500))
+p2b_1 = gamcdf(db2_b * s1, sh2) * exp(min(lg2_b - beta * s1,  500))
+p1a_t = exp(min(lg1_a - alpha * s2, 500)) / den_a
+p1b_t = exp(min(lg1_b - beta * s2,  500)) / den_b
+p2a_t = exp(min(lg2_a - alpha * s2, 500)) / den_a
+p2b_t = exp(min(lg2_b - beta * s2,  500)) / den_b
+c_prev = amtDose * (f1 * (coef1 * (p1a_1 + p1a_t) + coef2 * (p1b_1 + p1b_t)) + (1 - f1) * (coef1 * (p2a_1 + p2a_t) + coef2 * (p2b_1 + p2b_t)))
+Cc = max(c_cur + c_prev, 1e-6)
+OUTPUT:
+output = {Cc}
